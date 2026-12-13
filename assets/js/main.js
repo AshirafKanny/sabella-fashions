@@ -150,7 +150,7 @@ function setMenu(open, { restoreFocus = true } = {}) {
     nav.style.setProperty("--nav-max", `${window.innerHeight - header.getBoundingClientRect().bottom}px`);
     backdrop.hidden = false;
     requestAnimationFrame(() => backdrop.classList.add("is-visible"));
-    $(".nav__link", nav).focus({ preventScroll: true });
+    nav.focus({ preventScroll: true }); // Tab then moves to the first link; no stray focus ring on tap
   } else {
     backdrop.classList.remove("is-visible");
     setTimeout(() => { if (!menuOpen) backdrop.hidden = true; }, reduceMotion ? 0 : 250);

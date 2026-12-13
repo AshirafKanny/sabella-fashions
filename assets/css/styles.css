@@ -188,7 +188,8 @@ svg { fill: currentColor; }
 .nav-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(27,20,70,.45); opacity: 0; transition: opacity .25s ease; }
 .nav-backdrop.is-visible { opacity: 1; }
 .nav-backdrop[hidden] { display: none; }
-html.nav-open, html.nav-open body { overflow: hidden; }
+html.nav-open { overflow: hidden; overscroll-behavior: none; } /* lock on <html> only: overflow on <body> breaks the sticky header */
+.nav-backdrop { touch-action: none; }
 html.nav-open .fab { opacity: 0; pointer-events: none; }
 
 /* ---------- hero ---------- */
@@ -484,7 +485,8 @@ html.nav-open .fab { opacity: 0; pointer-events: none; }
   .swap__stage { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
   .swap__word { font-size: clamp(2.6rem, 9vw, 4.2rem); text-align: center !important; }
   .swap__cards { height: min(54svh, 500px); }
-  .fan { overflow-x: auto; justify-content: flex-start; padding: 24px var(--gutter) 40px; margin-inline: calc(-1 * var(--gutter)); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  /* swipe rows: overflow-y hidden so they never become vertical scrollers that swallow page swipes */
+  .fan { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; overscroll-behavior-x: contain; justify-content: flex-start; padding: 28px var(--gutter) 56px; margin-inline: calc(-1 * var(--gutter)); scroll-snap-type: x mandatory; scrollbar-width: none; }
   .fan::-webkit-scrollbar { display: none; }
   .fan__card { flex-basis: min(42vw, 260px); margin: 0 -6px; scroll-snap-align: center; }
   .fan__card:hover { transform: rotate(var(--r)) translateY(var(--y)); }
@@ -510,7 +512,7 @@ html.nav-open .fab { opacity: 0; pointer-events: none; }
   .product__name { font-size: .98rem; }
   .product .sizes { display: none; }
   .product__ask { padding: 8px 14px; }
-  .ages__list { grid-template-columns: repeat(7, 112px); overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ages__list { grid-template-columns: repeat(7, 112px); overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .ages__list::-webkit-scrollbar { display: none; }
   .ages__list li { scroll-snap-align: start; }
   .swap { height: 240vh; height: 240svh; }
@@ -518,7 +520,7 @@ html.nav-open .fab { opacity: 0; pointer-events: none; }
   .swap__cards { height: min(50svh, 440px, 118vw); }
   .swap__card figcaption { font-size: .88rem; padding: 12px 14px; }
   .swap__dots { bottom: 16px; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; width: calc(100% + 2 * var(--gutter)); scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; width: calc(100% + 2 * var(--gutter)); scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { white-space: nowrap; flex-shrink: 0; }
   .collection__status { margin: -12px 0 16px; }
